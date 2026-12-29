@@ -5,10 +5,11 @@
     "apps/*"
   ],
   "scripts": {
+    "dev": "concurrently \"npm:dev:web\" \"npm:dev:api\"",
     "dev:web": "npm run dev -w apps/web",
-    "dev:api": "npm run dev -w apps/api",
-    "dev": "tsx watch src/testserveur.ts",
-    "build": "tsc",
-    "start": "node dist/testserveur.js"
+    "dev:api": "npm run dev -w apps/api"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }
